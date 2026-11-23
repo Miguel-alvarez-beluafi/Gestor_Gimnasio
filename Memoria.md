@@ -20,3 +20,7 @@ He realizado la vista con ayuda de la IA para crear el input de género, pregunt
 ### 20/11/26
 Voy a terminar el resto de vistas.  
 Tengo que configurar en la próxima sesión para que los elementos se queden arriba en lugar de hacer un "space around"
+### 23/11/26
+Hoy he sacado las funciones que creaban las vistas fuera y las importo facilitando así el trabajo.  
+Esta idea, que ya tenía en la cabeza, he podido implementarla con lo aprendido en la sesión 8 de clase.  
+También he probado a poner un botón rojo aunque los estilos los trabajaré más adelante.
