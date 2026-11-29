@@ -3,13 +3,13 @@ from PySide6.QtWidgets import QMainWindow, QWidget, QMenuBar, QMenu, QApplicatio
 from views import guardarUsuario
 
 class ui_ficha_usuario(QWidget):
-    def __init__(self):
+    def __init__(self, user):
         super().__init__()
         ficha_layout = QVBoxLayout(self)
-        tituloFicha = QLabel("NOMBRE DEL USUARIO")
+        tituloFicha = QLabel("USUARIO "+str(user))
         ficha_layout.addWidget(tituloFicha)
 
-        self.f_datos=guardarUsuario.ui_registrar_usuario()
+        self.f_datos=guardarUsuario.ui_registrar_usuario(modo="ficha", user=user)
         ficha_layout.addWidget(self.f_datos)
         # PRs
         ##Configuración
