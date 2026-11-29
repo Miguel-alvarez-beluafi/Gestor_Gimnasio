@@ -23,4 +23,5 @@ Tengo que configurar en la próxima sesión para que los elementos se queden arr
 ### 23/11/26
 Hoy he sacado las funciones que creaban las vistas fuera y las importo facilitando así el trabajo.  
 Esta idea, que ya tenía en la cabeza, he podido implementarla con lo aprendido en la sesión 8 de clase.  
-También he probado a poner un botón rojo aunque los estilos los trabajaré más adelante.
+También he probado a poner un botón rojo aunque los estilos los trabajaré más adelante.  
+Más tarde también he creado /data con el .py que controlará las conexiones a la base de datos y la función para crear las tablas si no existen.  

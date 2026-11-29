@@ -4,8 +4,7 @@ from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMainWindow, QWidget, QMenuBar, QMenu, QApplication, QLabel, QVBoxLayout, QLineEdit, \
     QGridLayout, QSpinBox, QPushButton, QHBoxLayout, QDateEdit, QDoubleSpinBox, QComboBox, QPlainTextEdit, QTableWidget
 from views import nuevaSesion, ultimaSesion, guardarUsuario, fichaUsuario, elegirUsusario
-
-
+from data import database
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -71,4 +70,5 @@ if __name__=="__main__":
     app=QApplication()
     ventana=MainWindow()
     ventana.show()
+    database.crear_tablas()
     app.exec()
