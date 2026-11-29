@@ -7,11 +7,14 @@ from views import nuevaSesion, ultimaSesion, guardarUsuario, fichaUsuario, elegi
 
 
 class MainWindow(QMainWindow):
+
+    user=1
+
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Nuevo entrenamiento")
         ##self.setGeometry(100, 100, 600, 700)
         self.crear_inicio()
+        self.nombre_ventana()
         self.establecer_vista('nuevo_usuario')
         #MENÚ
     def crear_inicio(self):
@@ -59,14 +62,23 @@ class MainWindow(QMainWindow):
                 self.u_s_view= ultimaSesion.ui_ultima_sesion()
                 self.setCentralWidget(self.u_s_view)
             case "nuevo_usuario":
-                self.n_usuario=guardarUsuario.ui_registrar_usuario()
+                self.n_usuario=guardarUsuario.ui_registrar_usuario(modo="nuevo", user=self.user)
                 self.setCentralWidget(self.n_usuario)
+                self.n_usuario.form_usuario.connect(self.cambiar_usuario)
             case "ficha_usuario":
-                self.f_usuario=fichaUsuario.ui_ficha_usuario()
+                self.f_usuario=fichaUsuario.ui_ficha_usuario(user=self.user)
                 self.setCentralWidget(self.f_usuario)
             case "elegir_usuario":
                 self.e_usuario=elegirUsusario.ui_elegir_usuario()
                 self.setCentralWidget(self.e_usuario)
+
+    def cambiar_usuario(self, datos):
+        print("Cambiando usuario..."+str(datos["user"]))
+        self.user=datos["user"]
+        self.nombre_ventana()
+    def nombre_ventana(self):
+        self.setWindowTitle("Cibergimnasio | Usuario "+str(self.user))
+
 if __name__=="__main__":
     app=QApplication()
     ventana=MainWindow()

@@ -1,14 +1,20 @@
+from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QMainWindow, QWidget, QMenuBar, QMenu, QApplication, QLabel, QVBoxLayout, QLineEdit, \
     QGridLayout, QSpinBox, QPushButton, QHBoxLayout, QDateEdit, QDoubleSpinBox, QComboBox, QPlainTextEdit, QTableWidget
 
 
 class ui_registrar_usuario(QWidget):
-    def __init__(self):
-        super().__init__()
-        registro_layout = QVBoxLayout(self)
-        titulo = QLabel("REGISTRAR USUARIO")
-        registro_layout.addWidget(titulo)
 
+    form_usuario=Signal(object)
+
+    def __init__(self, modo, user, parent=None):
+
+
+        super().__init__(parent)
+        self.user=user
+        registro_layout = QVBoxLayout(self)
+        titulo = QLabel("REGISTRAR USUARIO" if modo=='nuevo'else"DATOS PERSONALES")
+        registro_layout.addWidget(titulo)
         ##Grid
 
         grid_registro = QGridLayout()
@@ -63,6 +69,10 @@ class ui_registrar_usuario(QWidget):
         registro_layout.addLayout(grid_registro)
 
         guardar = QPushButton("Guardar")
+        guardar.clicked.connect(self.on_guardar)
 
         registro_layout.addWidget(guardar)
 
+    def on_guardar(self):
+        self.user+=1
+        self.form_usuario.emit({"user":self.user})

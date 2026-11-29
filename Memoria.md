@@ -23,4 +23,7 @@ Tengo que configurar en la próxima sesión para que los elementos se queden arr
 ### 23/11/26
 Hoy he sacado las funciones que creaban las vistas fuera y las importo facilitando así el trabajo.  
 Esta idea, que ya tenía en la cabeza, he podido implementarla con lo aprendido en la sesión 8 de clase.  
-También he probado a poner un botón rojo aunque los estilos los trabajaré más adelante.
+También he probado a poner un botón rojo aunque los estilos los trabajaré más adelante.  
+### 19/11/26
+He estado hablando con la IA para usar parametros para enviar información del padre al hijo y señales para enviar información del hijo al padre y he incluido un ejemplo en los formularios de los usuarios.  
+Esto sienta las bases para el desarrollo de todas las funcionalidades que dependerán del ID del usuario.
