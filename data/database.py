@@ -1,9 +1,11 @@
 import sqlite3
+from dataclasses import astuple
 
 DB_NAME="data/cibergimnasio.db"
 
 def conectar():
     con=sqlite3.connect(DB_NAME)
+    con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys = ON")
     return con
 
@@ -22,7 +24,7 @@ def crear_tablas():
             telefono INTEGER,
             direccion TEXT,
             correo TEXT,
-            edad INTEGER,
+            "nacimiento" TEXT,
             estatura REAL,
             genero TEXT,
             observaciones TEXT
@@ -67,3 +69,49 @@ def crear_tablas():
         con.rollback()
 
     con.close()
+
+
+def guardar_usuario(objeto):
+    con=conectar()
+    cursor=con.cursor()
+    valores=list(objeto.values())
+    try:
+        cursor.execute("""
+            INSERT INTO usuarios (nombre, apellido, telefono, direccion, correo, nacimiento, estatura, genero, observaciones)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,valores)
+        con.commit()
+        print("Usuario guardado")
+        return cursor.lastrowid
+    except sqlite3.Error as e:
+        print(e)
+        con.rollback()
+    finally:
+        con.close()
+def actualizar_usuario(objeto):
+    con=conectar()
+    cursor=con.cursor()
+    valores=list(objeto.values())
+    try:
+        cursor.execute("""
+            UPDATE usuarios SET nombre=?, apellido=?, telefono=?, direccion=?, correo=?, nacimiento=?,estatura=?,genero=?,observaciones=?
+            WHERE id=?
+        """,valores)
+        con.commit()
+        print("Usuario actualizado")
+    except sqlite3.Error as e:
+        print(e)
+        con.rollback()
+    con.close()
+
+def extraer_usuario(user_id):
+    con=conectar()
+    cursor=con.cursor()
+    try:
+        cursor.execute("SELECT * FROM usuarios WHERE id=?",[user_id])
+        fila=cursor.fetchone()
+        return fila
+    except sqlite3.Error as e:
+        print(e)
+    finally:
+        con.close()

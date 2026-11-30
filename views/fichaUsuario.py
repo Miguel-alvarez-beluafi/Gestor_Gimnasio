@@ -19,6 +19,6 @@ class ui_ficha_usuario(QWidget):
         tablaPrPers = QTableWidget()
         tablaPrPers.setColumnCount(3)
         tablaPrPers.setHorizontalHeaderLabels(["Ejercicio", "Repeticiones", "Peso"])
-        ##Aquí ira la función que rellene la tabla
+        ##Aquí irá la función que rellene la tabla
         ##mostrar en layout
         ficha_layout.addWidget(tablaPrPers)
