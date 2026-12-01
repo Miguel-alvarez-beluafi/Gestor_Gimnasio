@@ -31,5 +31,8 @@ Más tarde he creado el directorio que contendrá todo lo relacionado con la db,
 Para ahorrar tiempo las consultas de la base de datos se las he mandado hacer a DeepSeek, no por desconocimiento sino por ahorrar tiempo.
 
 ### 30/11/26
-Hoy he completado las funciones para que se guarden los datos de los nuevos usuarios y se  cargue la información al mostrar la ficha.  
+Hoy he completado las funciones para que se guarden los datos de los nuevos usuarios y se cargue la información al mostrar la ficha.  
 Para ello le he preguntado a la IA algunas dudas sobre la diferencia entre un diccionario y un objeto y detalles como definir la fecha de un QDateEdit o de un QComboBox.
+### 1/12/26
+Hoy he implementado las funciones para eliminar usuarios o elegirlos. Un paso relativamente sencillo pero fundamental.  
+He tenido que preguntarle a la IA como mostrar mensajes de confirmación y cómo elegir el contenido de una celda en concreto.

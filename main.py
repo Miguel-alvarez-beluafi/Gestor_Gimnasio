@@ -70,6 +70,7 @@ class MainWindow(QMainWindow):
             case "elegir_usuario":
                 self.e_usuario=elegirUsusario.ui_elegir_usuario()
                 self.setCentralWidget(self.e_usuario)
+                self.e_usuario.elegir_usuario.connect(self.cambiar_usuario)
 
     def cambiar_usuario(self, datos):
         print("Cambiando usuario..."+str(datos["user"]))

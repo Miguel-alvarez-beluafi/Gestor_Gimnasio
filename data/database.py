@@ -115,3 +115,43 @@ def extraer_usuario(user_id):
         print(e)
     finally:
         con.close()
+
+def lista_usuarios(datos):
+    con=conectar()
+    cursor=con.cursor()
+
+    consulta="SELECT nombre, id FROM usuarios"
+
+    try:
+        if len(datos)>0:
+            consulta+=" WHERE"
+            iteracion=0
+            valores=[]
+            for clave, valor in datos.items():
+                consulta+=" "+clave+"=?"
+                valores.append(valor)
+                if iteracion==0 and len(datos)>1:
+                    consulta+=" AND "
+                iteracion+=1
+            print(consulta)
+            cursor.execute(consulta, valores)
+        else:
+            cursor.execute(consulta)
+        return cursor.fetchall()
+    except sqlite3.Error as e:
+        print(e)
+    finally:
+        con.close()
+
+def eliminar_usuario(id_usuario):
+    con=conectar()
+    cursor=con.cursor()
+
+    try:
+        print('Procediendo a eliminar al usuario con id '+id_usuario)
+        cursor.execute("DELETE FROM usuarios WHERE id=?",[int(id_usuario)])
+        con.commit()
+    except sqlite3.Error as e:
+        print(e)
+    finally:
+        con.close()
