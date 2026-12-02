@@ -36,3 +36,8 @@ Para ello le he preguntado a la IA algunas dudas sobre la diferencia entre un di
 ### 1/12/26
 Hoy he implementado las funciones para eliminar usuarios o elegirlos. Un paso relativamente sencillo pero fundamental.  
 He tenido que preguntarle a la IA como mostrar mensajes de confirmación y cómo elegir el contenido de una celda en concreto.
+### 2/12/26
+Lo primero que voy a implementar es una función para las vistas de nuevos entrenamientos, para que puedas añadir tantas series como quieras.  
+Lo segundo que he hecho ha sido editar estilos para botones, aunque debo decir que no he quedado muy satisfecho con el resultado.  
+He actualizado la función que actualiza la base de datos para que introduzca los ejercicios y la familia de estos.  
+He cambiado el QLineEdit de los ejercicios por un menú con opciones desplegables que se actualiza cada vez que cambias de familia. Algunas de las consultas las he hecho con la IA, que también me ha sugerido aplicarl el .clear() al QComboBox.  

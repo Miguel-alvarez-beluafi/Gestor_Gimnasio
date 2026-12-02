@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QMainWindow, QWidget, QMenuBar, QMenu, QApplicatio
     QGridLayout, QSpinBox, QPushButton, QHBoxLayout, QDateEdit, QDoubleSpinBox, QComboBox, QPlainTextEdit, QTableWidget, \
     QTableWidgetItem, QMessageBox
 from data import database
+from Estilos import estilos
 class ui_elegir_usuario(QWidget):
 
     elegir_usuario=Signal(object)
@@ -59,8 +60,8 @@ class ui_elegir_usuario(QWidget):
         # BOTONES
         btnElegirElegir = QPushButton("Elegir")
         btnElegirEliminar = QPushButton("Eliminar")
-        btnElegirEliminar.setStyleSheet("background-color: red; color: white;")
-        btnElegirElegir.setStyleSheet("background-color: blue; color: white;")
+        btnElegirEliminar.setStyleSheet(estilos.boton_rojo)
+        btnElegirElegir.setStyleSheet(estilos.boton_azul)
 
 
         btnElegirEliminar.clicked.connect(self.eliminar_usuario)
