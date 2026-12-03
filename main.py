@@ -15,6 +15,7 @@ class MainWindow(QMainWindow):
         self.crear_inicio()
         self.nombre_ventana()
         self.establecer_vista('nuevo_usuario')
+
         #MENÚ
     def crear_inicio(self):
         menu_bar=QMenuBar()
@@ -55,7 +56,7 @@ class MainWindow(QMainWindow):
     def establecer_vista(self, vista):
         match vista:
             case "nueva_sesion":
-                self.n_s_view= nuevaSesion.ui_nueva_sesion()
+                self.n_s_view= nuevaSesion.ui_nueva_sesion(user=self.user)
                 self.setCentralWidget(self.n_s_view)
             case "ultima_sesion":
                 self.u_s_view= ultimaSesion.ui_ultima_sesion()
@@ -78,7 +79,6 @@ class MainWindow(QMainWindow):
         self.nombre_ventana()
     def nombre_ventana(self):
         self.setWindowTitle("Cibergimnasio | Usuario "+str(self.user))
-
 if __name__=="__main__":
     app=QApplication()
     ventana=MainWindow()

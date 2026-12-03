@@ -1,5 +1,5 @@
 
-
+##BOTOJES
 boton_azul="""
     QPushButton{
         background-color: blue;
@@ -47,5 +47,22 @@ boton_normal="""
     }
     QPushButton:pressed{
         background-color: #aaa
+    }
+"""
+
+#CARTAS
+
+entrenamientos="""
+    #ejercicio {
+        background-color: #ddd;
+        padding: 5px;
+    }
+    #titulo_ejercicio{
+        font-weight: bold;
+    }
+    QScrollArea{
+        background: #ddd;
+        border: none;
+        max-width:900px
     }
 """

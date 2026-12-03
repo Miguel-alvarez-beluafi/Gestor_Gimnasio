@@ -255,3 +255,44 @@ def extraer_ejercicio(familia):
         print(e)
     finally:
         con.close()
+
+def registrar_serie(ejercicio, user, series):
+    con=conectar()
+    cursor=con.cursor()
+    try:
+        cursor.execute("SELECT id FROM ejercicios WHERE nombre=?",[ejercicio])
+        ejer_id=cursor.fetchone()[0]
+        for serie in series:
+            cursor.execute("""
+                INSERT INTO series(id_ejercicio, id_usuario, peso, repeticiones, fecha)
+                VALUES (?, ?, ?, ?, strftime('%d-%m-%Y', 'now', 'localtime'))
+            """, [ejer_id, user, serie[1], serie[0]])
+        con.commit()
+    except sqlite3.Error as e:
+        print(e)
+    finally:
+        con.close()
+
+def extraer_series(user, fecha):
+    con=conectar()
+    cursor=con.cursor()
+    try:
+        entrenamiento={}
+        cursor.execute("SELECT id_ejercicio FROM series WHERE id_usuario=? AND fecha=? GROUP BY id_ejercicio ORDER BY id",[int(user),fecha])
+        ejercicios=cursor.fetchall()
+        for ejercicio in ejercicios:
+            cursor.execute("SELECT nombre FROM ejercicios WHERE id=?",[ejercicio[0]])
+            nombre=cursor.fetchone()[0]
+            cursor.execute("SELECT * FROM series WHERE id_ejercicio=? AND id_usuario=? AND fecha=?",[ejercicio[0],user,fecha])
+            series=cursor.fetchall()
+            series_data=[]
+            for serie in series:
+                series_data.append([serie[3], serie[4]])
+
+            entrenamiento[nombre]=series_data
+
+        return entrenamiento
+    except sqlite3.Error as e:
+        print(e)
+    finally:
+        con.close()

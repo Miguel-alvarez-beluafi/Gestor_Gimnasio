@@ -1,20 +1,26 @@
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QMainWindow, QWidget, QMenuBar, QMenu, QApplication, QLabel, QVBoxLayout, QLineEdit, \
-    QGridLayout, QSpinBox, QPushButton, QHBoxLayout, QDateEdit, QDoubleSpinBox, QComboBox, QPlainTextEdit, QTableWidget
-
+    QGridLayout, QSpinBox, QPushButton, QHBoxLayout, QDateEdit, QDoubleSpinBox, QComboBox, QPlainTextEdit, QTableWidget, \
+    QScrollArea
+from datetime import datetime
 from Estilos import estilos
 from data import database
+from views import entrenamientos
 
 
 class ui_nueva_sesion(QWidget):
-    def __init__(self):
+    def __init__(self, user):
         super().__init__()
 
         self.ult_serie=0
-
+        self.user=user
 
         # Nueva sesión
-        self.sesion_layout = QGridLayout(self)
+        self.great_layout = QVBoxLayout(self)
+        self.sesion_layout = QGridLayout()
+        self.great_layout.addLayout(self.sesion_layout)
+        self.resultados_container=QVBoxLayout()
+        self.great_layout.addLayout(self.resultados_container)
         self.sesion_layout.setRowStretch(7, 1) #Solución para el problema del espacio consultada a la IA
         self.texto_sesion = QLabel("NUEVO EJERCICIO")
         ##Elegir ejercicio
@@ -48,9 +54,12 @@ class ui_nueva_sesion(QWidget):
         self.btn_guardar.setStyleSheet(estilos.boton_azul)
 
         self.btn_agregar.clicked.connect(self.nueva_serie)
+        self.btn_guardar.clicked.connect(self.guardar_ejercicio)
 
         ###Generación de la primera seríe e inclusión de elementos adaptativos
         self.nueva_serie()
+        self.mostrar_entrenamiento()
+        self.great_layout.addStretch()
 
     def nueva_serie(self):
         self.ult_serie+=1
@@ -85,3 +94,36 @@ class ui_nueva_sesion(QWidget):
             nombres.append(ejercicio[1])
         self.insert_ejercicio.clear()
         self.insert_ejercicio.addItems(nombres)
+
+    def guardar_ejercicio(self):
+        print('Guardando ejercicio')
+        i=1
+        ejercicio=[]
+        while i<self.ult_serie+1:
+            serie=[ self.repes[i].value(), self.pesos[i].value()]
+            ejercicio.append(serie)
+            i+=1
+        database.registrar_serie(self.insert_ejercicio.currentText(),self.user, ejercicio)
+        self.vaciar(self.resultados_container)
+        self.mostrar_entrenamiento()
+
+    def mostrar_entrenamiento(self):
+        fecha=datetime.now().strftime("%d-%m-%Y")
+        entrenamiento=entrenamientos.ui_mostrar_entrenamiento(self.user, fecha)
+        scroll=QScrollArea()
+        scroll.setStyleSheet(estilos.entrenamientos)
+        scroll.setWidget(entrenamiento)
+        scroll.setWidgetResizable(True)
+        self.resultados_container.addWidget(scroll)
+
+    def vaciar(self, layout):
+        while layout.count():
+            item = layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()  # destruye el widget
+            else:
+                sub = item.layout()
+                if sub is not None:
+                    self.vaciar(sub)  # recursivo para layouts anidados
+                    sub.deleteLater()

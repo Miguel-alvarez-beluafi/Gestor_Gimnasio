@@ -41,3 +41,8 @@ Lo primero que voy a implementar es una función para las vistas de nuevos entre
 Lo segundo que he hecho ha sido editar estilos para botones, aunque debo decir que no he quedado muy satisfecho con el resultado.  
 He actualizado la función que actualiza la base de datos para que introduzca los ejercicios y la familia de estos.  
 He cambiado el QLineEdit de los ejercicios por un menú con opciones desplegables que se actualiza cada vez que cambias de familia. Algunas de las consultas las he hecho con la IA, que también me ha sugerido aplicarl el .clear() al QComboBox.  
+### 3/12/26
+Hoy he hecho las funciones para que se guarden las series dentro de la vista de nuevas sesiones y database.py.  
+Después he creado la función para extraer las series y presentarlas. Para esto además he tenido que preguntarle a la IA por un método para vaciar el contenedor de los resultados.  
+Ahora tengo que hacer que la información salga ordenada, darle estilo a todo esto, poner un condicional por si no hay información de ese día.  
+Solucionado lo del orden he tocado un poco los estilos aunque falta por trabajarlos. No he podido hacer el condicional por si no hay información.
